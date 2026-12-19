@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 17th Birthday, My Love! ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Dancing Script, & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              script: ['"Great Vibes"', "cursive"],
+              dancing: ['"Dancing Script"', "cursive"],
+              sans: ['"Quicksand"', "sans-serif"],
+            },
+            colors: {
+              rosepink: "#f472b6",
+              blush: "#fbcfe8",
+              softpink: "#fdf2f8",
+              deeppink: "#db2777",
+              cream: "#fff9fb",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Global Soft Pink Background & Smooth Scroll */
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #ffe4e6 0%,
+          #fce7f3 35%,
+          #fdf2f8 65%,
+          #fbcfe8 100%
+        );
+        background-attachment: fixed;
+        color: #831843;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* Glassmorphism Cards */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 12px 32px rgba(244, 114, 182, 0.18);
+      }
+
+      .menu-card {
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .menu-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.7),
+          transparent
+        );
+        transform: skewX(-25deg);
+        transition: 0.6s;
+      }
+
+      .menu-card:hover::before {
+        left: 140%;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 18px 36px rgba(236, 72, 153, 0.28);
+        border-color: #f9a8d4;
+      }
+
+      /* Polaroid Frame Effect */
+      .polaroid {
+        background: #ffffff;
+        padding: 12px 12px 24px 12px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(219, 39, 119, 0.14);
+        border: 1px solid #fce7f3;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .polaroid:hover {
+        transform: scale(1.03) rotate(0deg) !important;
+        box-shadow: 0 14px 30px rgba(219, 39, 119, 0.25);
+        z-index: 10;
+      }
+
+      /* Floating Sparkles Background */
+      #sparkle-container {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .sparkle-star {
+        position: absolute;
+        color: #f472b6;
+        opacity: 0;
+        animation: twinkleFloat linear infinite;
+        text-shadow:
+          0 0 8px rgba(255, 255, 255, 0.9),
+          0 0 14px rgba(244, 114, 182, 0.6);
+      }
+
+      @keyframes twinkleFloat {
+        0% {
+          transform: translateY(105vh) rotate(0deg) scale(0.5);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.95;
+        }
+        50% {
+          transform: translateY(50vh) rotate(180deg) scale(1.1);
+          opacity: 0.7;
+        }
+        85% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg) scale(0.6);
+          opacity: 0;
+        }
+      }
+
+      /* Confetti Star Burst */
+      .confetti-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 999;
+        font-size: 18px;
+        animation: burst 1.2s ease-out forwards;
+      }
+
+      @keyframes burst {
+        0% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1) rotate(0deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--tx), var(--ty)) scale(0.3)
+            rotate(var(--rot));
+        }
+      }
+
+      /* Page View Transition */
+      .page-section {
+        display: none;
+        animation: fadeSlideIn 0.55s ease forwards;
+      }
+
+      .page-section.active {
+        display: block;
+      }
+
+      @keyframes fadeSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Vinyl Spinning Animation for Cinderella Page */
+      .vinyl-spin {
+        animation: spinSlow 8s linear infinite;
+      }
+
+      .vinyl-paused {
+        animation-play-state: paused;
+      }
+
+      @keyframes spinSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Soft Pulsing Glow */
+      .glow-pulse {
+        animation: glowPulse 2.5s ease-in-out infinite;
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.5));
+        }
+        50% {
+          filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.9));
+        }
+      }
+
+      /* Interactive Romantic Envelope Intro */
+      .envelope-stage {
+        perspective: 1200px;
+      }
+
+      .envelope-wrapper {
+        position: relative;
+        width: 310px;
+        height: 210px;
+        margin: 0 auto;
+        cursor: pointer;
+        transition:
+          transform 0.35s ease,
+          opacity 0.6s ease;
+      }
+
+      @media (min-width: 640px) {
+        .envelope-wrapper {
+          width: 380px;
+          height: 250px;
+        }
+      }
+
+      .envelope-wrapper:hover:not(.opened) {
+        transform: translateY(-6px) scale(1.03);
+      }
+
+      .envelope-back {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(145deg, #f9a8d4, #f472b6);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(219, 39, 119, 0.28);
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        z-index: 1;
+      }
+
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 55%;
+        background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 100%);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top center;
+        transition:
+          transform 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+          z-index 0.1s 0.3s;
+        border-top-left-radius: 18px;
+        border-top-right-radius: 18px;
+        z-index: 4;
+        filter: drop-shadow(0 4px 8px rgba(190, 24, 93, 0.18));
+      }
+
+      .envelope-pocket {
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        background: linear-gradient(180deg, transparent 42%, #fdf2f8 42%);
+        clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+        background-color: #fce7f3;
+        border-bottom: 2px solid #fbcfe8;
+        z-index: 3;
+      }
+
+      .wax-seal {
+        position: absolute;
+        top: 52%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 58px;
+        height: 58px;
+        border-radius: 9999px;
+        background: radial-gradient(circle at 30% 30%, #fb7185, #be185d);
+        border: 3px solid #ffe4e6;
+        box-shadow:
+          0 0 22px rgba(244, 114, 182, 0.9),
+          inset 0 2px 6px rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 22px;
+        z-index: 5;
+        transition:
+          transform 0.4s ease,
+          opacity 0.4s ease;
+        animation: sealPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes sealPulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.09);
+        }
+      }
+
+      .envelope-wrapper.opened .envelope-flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+
+      .envelope-wrapper.opened .wax-seal {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+        pointer-events: none;
+      }
+
+      .intro-letter-card {
+        opacity: 0;
+        transform: translateY(36px) scale(0.94);
+        transition:
+          opacity 0.7s ease 0.2s,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      }
+
+      .intro-letter-card.revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .surprise-btn-pulse {
+        animation: surprisePulse 2s ease-in-out infinite;
+      }
+
+      @keyframes surprisePulse {
+        0%,
+        100% {
+          box-shadow:
+            0 10px 28px rgba(236, 72, 153, 0.45),
+            0 0 0 0 rgba(244, 114, 182, 0.6);
+        }
+        50% {
+          box-shadow:
+            0 14px 36px rgba(236, 72, 153, 0.65),
+            0 0 0 12px rgba(244, 114, 182, 0);
+        }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fdf2f8;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #f9a8d4;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #f472b6;
+      }
+
+      img {
+        max-width: 400px;
+        height: 400px;
+        border: 30px;
+      }
+    </style>
+  </head>
+  <body class="relative selection:bg-pink-300 selection:text-pink-900">
+    <!-- Background Floating Sparkles Container -->
+    <div id="sparkle-container"></div>
+
+    <!-- Toast Notification Container (No alert()) -->
+    <div
+      id="toast"
+      class="fixed top-5 right-5 z-50 hidden transform transition-all duration-300 glass-card px-5 py-3 rounded-2xl border-pink-300 text-pink-800 font-semibold shadow-lg flex items-center gap-2"
+    >
+      <i class="fa-solid fa-sparkles text-pink-500"></i>
+      <span id="toast-message">Pesan berhasil!</span>
+    </div>
+
+    <!-- Main Wrapper -->
+    <main
+      class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-screen flex flex-col justify-between"
+    >
+      <!-- ==================== HALAMAN PEMBUKA (SURAT CINTA) ==================== -->
+      <section id="page-intro" class="page-section active w-full my-auto">
+        <div
+          class="flex flex-col items-center justify-center text-center min-h-[76vh] relative"
+        >
+          <!-- Envelope View (Shown Before Click) -->
+          <div
+            id="envelope-stage-container"
+            class="envelope-stage flex flex-col items-center justify-center py-6"
+          >
+            <div
+              class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-pink-600 text-xs sm:text-sm font-semibold mb-6 shadow-sm"
+            >
+              <i class="fa-solid fa-star text-pink-400"></i>
+              <span>Sweet Seventeen Special Letter</span>
+              <i class="fa-solid fa-heart text-rose-400"></i>
+            </div>
+
+            <div
+              id="interactive-envelope"
+              class="envelope-wrapper"
+              onclick="openBirthdayEnvelope(event)"
+              role="button"
+              tabindex="0"
+              aria-label="Buka Surat Ulang Tahun"
+            >
+              <div class="envelope-back"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-pocket"></div>
+              <div class="wax-seal">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+            </div>
+
+            <p
+              class="mt-8 text-base sm:text-lg font-semibold text-pink-700 animate-bounce"
+            >
+              Ada surat spesial untukmu, klik untuk membuka ✨
+            </p>
+          </div>
+
+          <!-- Opened Letter Card (Revealed After Click) -->
+          <div
+            id="opened-letter-container"
+            class="hidden w-full max-w-xl mx-auto flex-col items-center"
+          >
+            <div
+              class="intro-letter-card glass-card rounded-3xl p-6 sm:p-9 w-full border-2 border-white/90 shadow-2xl relative"
+            >
+              <!-- Quick Edit Button -->
+
+              <div
+                class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100/80 text-pink-600 text-xs font-bold mb-4"
+              >
+                <i class="fa-solid fa-crown text-pink-400"></i>
+                <span>Sweet Seventeen</span>
+                <i class="fa-solid fa-sparkles text-pink-400"></i>
+              </div>
+
+              <!-- Circular/Polaroid Photo -->
+              <div class="relative mx-auto w-36 h-36 sm:w-44 sm:h-44 mb-5">
+                <div
+                  class="w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-pink-400 via-rose-200 to-white shadow-lg"
+                >
+                  <img
+                    id="intro-photo"
+                    src="images/WhatsApp Image 2026-12-19 at 17.39.03.jpeg"
+                    alt="Foto Ulang Tahun"
+                    class="w-full h-full object-cover rounded-full border-2 border-white"
+                  />
+                </div>
+              </div>
+
+              <!-- View Mode -->
+              <div id="intro-view-mode">
+                <h2
+                  id="intro-name-display"
+                  class="font-script text-4xl sm:text-5xl text-pink-600 glow-pulse leading-tight"
+                >
+                  Untuk Sayangku, <br />Sumico Chrestella 💕
+                </h2>
+                <p
+                  id="intro-date-display"
+                  class="text-xs sm:text-sm font-bold text-rose-500 tracking-wide uppercase mt-2 mb-4"
+                >
+                  19 Desember 2026 • Sweet Seventeen
+                </p>
+                <div
+                  class="bg-white/65 rounded-2xl p-4 sm:p-5 border border-pink-200/80 shadow-inner"
+                >
+                  <p
+                    id="intro-greeting-display"
+                    class="text-sm sm:text-base text-pink-900/90 leading-relaxed font-medium"
+                  >
+                    Selamat Ulang Tahun yang ke-17! Semoga hari-harimu selalu
+                    dipenuhi kebahagiaan, cinta, dan bintang-bintang terindah.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Edit Mode -->
+              <div id="intro-edit-mode" class="hidden text-left space-y-3 mt-2">
+                <div>
+                  <label class="block text-xs font-bold text-pink-700 mb-1"
+                    >Nama / Sapaan</label
+                  >
+                  <input
+                    type="text"
+                    id="intro-name-input"
+                    class="w-full rounded-xl border border-pink-300 bg-white/85 px-3.5 py-2 text-sm text-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-400"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-pink-700 mb-1"
+                    >Tanggal Ulang Tahun</label
+                  >
+                  <input
+                    type="text"
+                    id="intro-date-input"
+                    class="w-full rounded-xl border border-pink-300 bg-white/85 px-3.5 py-2 text-sm text-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-400"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-pink-700 mb-1"
+                    >Kata-Kata Selamat Ulang Tahun</label
+                  >
+                  <textarea
+                    id="intro-greeting-input"
+                    rows="3"
+                    class="w-full rounded-xl border border-pink-300 bg-white/85 px-3.5 py-2 text-sm text-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-400"
+                  ></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                  <button
+                    onclick="toggleIntroEdit()"
+                    class="px-4 py-1.5 rounded-full bg-white text-pink-600 text-xs font-bold border border-pink-200 cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    onclick="saveIntroEdit()"
+                    class="px-5 py-1.5 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold shadow cursor-pointer"
+                  >
+                    Simpan
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Center: Tap for Surprise Button -->
+            <div class="mt-8 flex justify-center w-full">
+              <button
+                onclick="goToMainDashboard(event)"
+                class="surprise-btn-pulse inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-400 to-pink-500 hover:from-pink-600 hover:to-rose-500 text-white font-bold text-base sm:text-lg tracking-wide transition transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-white/70"
+              >
+                <i class="fa-solid fa-gift"></i>
+                <span>Tap for Surprise ✨</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN UTAMA (HOME) ==================== -->
+      <section id="page-home" class="page-section w-full my-auto">
+        <div class="flex justify-center sm:justify-start mb-4">
+          <button
+            onclick="replayIntroLetter()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-pink-700 text-xs sm:text-sm font-bold hover:bg-white transition cursor-pointer"
+          >
+            <i class="fa-solid fa-envelope-open-text text-pink-500"></i>
+            <span>Buka Ulang Surat Pembuka</span>
+          </button>
+        </div>
+        <div class="text-center mb-10 sm:mb-12">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-pink-600 text-sm font-semibold mb-4 shadow-sm"
+          >
+            <i class="fa-solid fa-crown text-pink-400"></i>
+            <span>Special Sweet Seventeen Edition</span>
+            <i class="fa-solid fa-sparkles text-pink-400"></i>
+          </div>
+
+          <h1
+            class="font-script text-5xl sm:text-7xl md:text-8xl text-pink-600 glow-pulse leading-tight drop-shadow-sm"
+          >
+            Happy 17th Birthday, <br />My Love! ✨
+          </h1>
+
+          <p
+            class="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-pink-800/85 font-medium leading-relaxed"
+          >
+            Selamat datang di usia ke-17 yang penuh keajaiban, sayang. Semoga
+            setiap harimu selalu berkilau seindah bintang di langit dan semanis
+            senyummu yang selalu aku kagumi. 💖
+          </p>
+
+          <button
+            onclick="triggerSparkleConfetti(event)"
+            class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-semibold shadow-md hover:shadow-lg transition transform hover:scale-105 active:scale-95"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Klik untuk Tabur Bintang!
+          </button>
+        </div>
+
+        <!-- 4 Menu Cards Grid -->
+        <div
+          style="display: flex; align-items: center"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"
+        >
+          <!-- Menu 1: Galeri Foto Kamu -->
+          <button
+            onclick="navigateTo('gallery')"
+            class="menu-card glass-card rounded-3xl p-6 text-left flex flex-col justify-between group cursor-pointer w-full"
+          >
+            <div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-200 to-rose-300 flex items-center justify-center text-white text-2xl shadow-inner mb-5 group-hover:rotate-6 transition"
+              >
+                <i class="fa-solid fa-camera-retro"></i>
+              </div>
+              <h2 class="font-dancing text-3xl font-bold text-pink-700 mb-2">
+                Galeri Foto Kamu
+              </h2>
+              <p class="text-sm text-pink-900/75 leading-relaxed">
+                Kumpulan foto tercantikmu yang selalu bikin aku jatuh cinta lagi
+                dan lagi.
+              </p>
+            </div>
+            <div
+              class="mt-6 flex items-center gap-2 text-pink-600 font-bold text-sm"
+            >
+              <span>Buka Galeri</span>
+              <i
+                class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition"
+              ></i>
+            </div>
+          </button>
+
+          <!-- Menu 2: Kata-Kata Untukmu -->
+          <button
+            onclick="navigateTo('letter')"
+            class="menu-card glass-card rounded-3xl p-6 text-left flex flex-col justify-between group cursor-pointer w-full"
+          >
+            <div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-200 to-pink-400 flex items-center justify-center text-white text-2xl shadow-inner mb-5 group-hover:-rotate-6 transition"
+              >
+                <i class="fa-solid fa-envelope-open-heart">💬</i>
+              </div>
+              <h2 class="font-dancing text-3xl font-bold text-pink-700 mb-2">
+                Kata-Kata Untukmu
+              </h2>
+              <p class="text-sm text-pink-900/75 leading-relaxed">
+                Surat cinta dan doa tulus di ulang tahunmu yang ke-17, dihiasi
+                polaroid cantikmu.
+              </p>
+            </div>
+            <div
+              class="mt-6 flex items-center gap-2 text-pink-600 font-bold text-sm"
+            >
+              <span>Baca Surat</span>
+              <i
+                class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition"
+              ></i>
+            </div>
+          </button>
+
+          <!-- Menu 4: Momen Kita Berdua -->
+          <button
+            onclick="navigateTo('moments')"
+            class="menu-card glass-card rounded-3xl p-6 text-left flex flex-col justify-between group cursor-pointer w-full"
+          >
+            <div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-300 to-rose-400 flex items-center justify-center text-white text-2xl shadow-inner mb-5 group-hover:-rotate-6 transition"
+              >
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <h2 class="font-dancing text-3xl font-bold text-pink-700 mb-2">
+                Momen Kita Berdua
+              </h2>
+              <p class="text-sm text-pink-900/75 leading-relaxed">
+                Album kenangan manis kita saat pacaran lengkap beserta cerita
+                singkatnya.
+              </p>
+            </div>
+            <div
+              class="mt-6 flex items-center gap-2 text-pink-600 font-bold text-sm"
+            >
+              <span>Lihat Momen</span>
+              <i
+                class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition"
+              ></i>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN 1: GALERI FOTO DIA ==================== -->
+      <section id="page-gallery" class="page-section w-full">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+        >
+          <button
+            onclick="navigateTo('home')"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card text-pink-700 font-bold hover:bg-white transition w-fit cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+            Kembali ke Menu Utama
+          </button>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 text-center">
+          <h2 class="font-script text-5xl sm:text-6xl text-pink-600 mb-2">
+            Galeri Foto Kamu ✨
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <img
+            src="images/WhatsApp Image 2026-12-19 at 17.39.10.jpeg"
+            alt=""
+            style="
+              border: 24px solid rgb(255, 253, 250);
+              width: 100%;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+          <img
+            src="images/WhatsApp Image 2026-12-19 at 17.39.02.jpeg"
+            alt=""
+            style="
+              border: 24px solid rgb(255, 253, 250);
+              width: 100%;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+          <img
+            src="images/WhatsApp Image 2026-12-19 at 17.39.08 (1).jpeg"
+            alt=""
+            style="
+              border: 24px solid rgb(255, 253, 250);
+              width: 100%;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+          <img
+            src="images/WhatsApp Image 2026-12-19 at 17.39.07.jpeg"
+            alt=""
+            style="
+              border: 24px solid rgb(255, 253, 250);
+              width: 100%;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+          <img
+            src="images/WhatsApp Image 2026-12-19 at 17.39.02 (1).jpeg"
+            alt=""
+            style="
+              border: 24px solid rgb(255, 253, 250);
+              width: 100%;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+          <img
+            src="images/WhatsApp Image 2026-12-19 at 17.39.06 (3).jpeg"
+            alt=""
+            style="
+              border: 24px solid rgb(255, 253, 250);
+              width: 100%;
+              aspect-ratio: 1 / 1;
+              object-fit: cover;
+              border-radius: 8px;
+            "
+          />
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN 2: KATA-KATA UNTUKMU ==================== -->
+      <section id="page-letter" class="page-section w-full">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+        >
+          <button
+            onclick="navigateTo('home')"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card text-pink-700 font-bold hover:bg-white transition w-fit cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+            Kembali ke Menu Utama
+          </button>
+        </div>
+
+        <div
+          class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden"
+        >
+          <div class="text-center mb-8">
+            <span class="text-3xl">💌✨</span>
+            <h2 class="font-script text-5xl sm:text-6xl text-pink-600 mt-2">
+              Surat & Ucapan Untukmu
+            </h2>
+            <p class="text-pink-700/75 text-sm mt-1">
+              Spesial di hari ulang tahunmu yang ke-17
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Polaroids -->
+            <div
+              class="lg:col-span-3 flex flex-row lg:flex-col gap-5 justify-center"
+            >
+              <div
+                class="polaroid -rotate-3 w-44 sm:w-52 lg:w-full relative group"
+              >
+                <img
+                  id="letter-photo-1"
+                  src="images/WhatsApp Image 2026-12-19 at 17.39.07 (2).jpeg"
+                  alt="Foto Polaroid 1"
+                  class="w-full h-44 sm:h-52 object-cover rounded-lg"
+                />
+                <p class="font-dancing text-center text-pink-700 text-lg mt-2">
+                  My Pretty Girl ✨
+                </p>
+              </div>
+              <div
+                class="polaroid rotate-2 w-44 sm:w-52 lg:w-full relative group"
+              >
+                <img
+                  id="letter-photo-2"
+                  src="images/WhatsApp Image 2026-12-19 at 17.39.05 (1).jpeg"
+                  alt="Foto Polaroid 2"
+                  class="w-full h-44 sm:h-52 object-cover rounded-lg"
+                />
+                <p class="font-dancing text-center text-pink-700 text-lg mt-2">
+                  Always Shining 🌟
+                </p>
+              </div>
+            </div>
+
+            <!-- Center Love Letter -->
+            <div
+              class="lg:col-span-6 bg-white/75 rounded-2xl p-6 sm:p-8 border border-pink-200 shadow-inner"
+            >
+              <div
+                id="letter-content-view"
+                class="space-y-4 text-pink-900/90 leading-relaxed text-sm sm:text-base font-medium"
+              >
+                <p class="font-dancing text-2xl text-pink-600 font-bold">
+                  Hai sayangku yang paling manis,
+                </p>
+                <p>
+                  Selamat ulang tahun yang ke-17 ya! Rasanya baru kemarin kita
+                  cerita panjang lebar, tertawa bareng hal-hal receh, dan
+                  sekarang kamu sudah resmi memasuki usia Sweet Seventeen yang
+                  penuh warna.
+                </p>
+                <p>
+                  Terima kasih sudah hadir dan jadi alasan di balik begitu
+                  banyak senyum di hariku. Terima kasih sudah selalu sabar,
+                  perhatian, dan jadi diri sendiri yang luar biasa cantik—baik
+                  dari luar maupun hatimu.
+                </p>
+                <p>
+                  Di usiamu yang ke-17 ini, aku selalu berdoa semoga semua
+                  impian dan cita-citamu dimudahkan jalannya, semoga kamu selalu
+                  dikelilingi oleh orang-orang yang tulus menyayangimu, selalu
+                  sehat, bahagia, dan terus bersinar seperti bintang.
+                </p>
+                <p>
+                  Tetaplah jadi perempuan hebat yang selalu aku banggakan ya.
+                  Aku siap menemani setiap langkah barumu di usia 17 ini dan
+                  tahun-tahun berikutnya. I love you so much! 💖✨
+                </p>
+                <p
+                  class="font-dancing text-2xl text-pink-600 font-bold text-right pt-2"
+                >
+                  From:<br />Malvin
+                </p>
+              </div>
+
+              <div id="letter-content-edit" class="hidden space-y-3">
+                <p class="text-xs text-pink-600 font-semibold">
+                  Edit isi surat ucapanmu di bawah ini:
+                </p>
+                <textarea
+                  id="letter-textarea"
+                  rows="12"
+                  class="w-full rounded-xl border border-pink-300 bg-pink-50/60 p-4 text-sm text-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-400"
+                ></textarea>
+                <div class="flex justify-end gap-2">
+                  <button
+                    onclick="saveLetterEdit()"
+                    class="px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-sm font-bold shadow cursor-pointer"
+                  >
+                    Simpan Ucapan
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Polaroid -->
+            <div class="lg:col-span-3 flex justify-center">
+              <div class="polaroid rotate-3 w-52 lg:w-full relative group">
+                <img
+                  id="letter-photo-3"
+                  src="images/WhatsApp Image 2026-12-19 at 17.39.04 (1).jpeg"
+                  alt="Foto Polaroid 3"
+                  class="w-full h-56 object-cover rounded-lg"
+                />
+                <p class="font-dancing text-center text-pink-700 text-lg mt-2">
+                  Sweet 17th Princess 👑
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN 4: MOMEN KITA BERDUA ==================== -->
+      <section id="page-moments" class="page-section w-full">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+        >
+          <button
+            onclick="navigateTo('home')"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card text-pink-700 font-bold hover:bg-white transition w-fit cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+            Kembali ke Menu Utama
+          </button>
+
+          <button
+            onclick="toggleMomentForm()"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-semibold shadow-md transition w-fit cursor-pointer"
+          >
+            <i class="fa-solid fa-plus-circle"></i>
+            <span>Tambah Momen Baru</span>
+          </button>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8 mb-6 text-center">
+          <h2 class="font-script text-5xl sm:text-6xl text-pink-600 mb-2">
+            Momen Pacaran Kita 💖
+          </h2>
+          <p class="text-pink-800/80 text-sm sm:text-base">
+            Setiap detik bersamamu adalah kenangan terindah yang ingin selalu
+            aku simpan selamanya.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 10px">
+          <div>
+            <div
+              style="
+                width: 100%;
+                max-width: 380px;
+                background-color: #ffffff;
+                border-radius: 24px;
+                padding: 18px 18px 26px 18px;
+                box-sizing: border-box;
+                box-shadow: 0 18px 40px rgba(190, 48, 108, 0.14);
+                transform: rotate(-3.5deg);
+              "
+            >
+              <!-- Area Foto -->
+              <div
+                style="
+                  width: 100%;
+                  aspect-ratio: 1 / 1.02;
+                  border-radius: 16px;
+                  overflow: hidden;
+                  background-color: #7c7be6;
+                "
+              >
+                <img
+                  src="images/WhatsApp Image 2026-12-19 at 17.39.05 (3).jpeg"
+                  alt="First Date"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center top;
+                    display: block;
+                  "
+                />
+              </div>
+
+              <!-- Baris Judul + Badge Tanggal -->
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 10px;
+                  margin-top: 18px;
+                "
+              >
+                <div
+                  style="
+                    font-family: &quot;Caveat&quot;, cursive;
+                    font-size: 36px;
+                    font-weight: 700;
+                    line-height: 1;
+                    letter-spacing: 0.5px;
+                    color: #d62872;
+                    text-transform: uppercase;
+                  "
+                >
+                  FIRST DATE
+                </div>
+
+                <div
+                  style="
+                    background-color: #fde4ee;
+                    color: #df3a82;
+                    font-size: 12px;
+                    font-weight: 800;
+                    letter-spacing: 0.4px;
+                    padding: 8px 14px;
+                    border-radius: 999px;
+                    white-space: nowrap;
+                  "
+                >
+                  3 OKTOBER 2026
+                </div>
+              </div>
+
+              <!-- Deskripsi -->
+              <div
+                style="
+                  margin-top: 14px;
+                  font-size: 15px;
+                  font-weight: 500;
+                  line-height: 1.45;
+                  color: #c87b9c;
+                  text-transform: uppercase;
+                  letter-spacing: 0.2px;
+                "
+              >
+                FIRST EXPRIENCE SAYA DENGAN KAMU. YANG MEMBUAT SANGAT DEG-DEGAN
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div
+              style="
+                width: 100%;
+                max-width: 380px;
+                background-color: #ffffff;
+                border-radius: 24px;
+                padding: 18px 18px 26px 18px;
+                box-sizing: border-box;
+                box-shadow: 0 18px 40px rgba(190, 48, 108, 0.14);
+                transform: rotate(-3.5deg);
+              "
+            >
+              <!-- Area Foto -->
+              <div
+                style="
+                  width: 100%;
+                  aspect-ratio: 1 / 1.02;
+                  border-radius: 16px;
+                  overflow: hidden;
+                  background-color: #7c7be6;
+                "
+              >
+                <img
+                  src="images/WhatsApp Image 2026-12-19 at 17.39.04.jpeg"
+                  alt="First Date"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center top;
+                    display: block;
+                  "
+                />
+              </div>
+
+              <!-- Baris Judul + Badge Tanggal -->
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 10px;
+                  margin-top: 18px;
+                "
+              >
+                <div
+                  style="
+                    font-family: &quot;Caveat&quot;, cursive;
+                    font-size: 36px;
+                    font-weight: 700;
+                    line-height: 1;
+                    letter-spacing: 0.5px;
+                    color: #d62872;
+                    text-transform: uppercase;
+                  "
+                >
+                  KERETA API
+                </div>
+
+                <div
+                  style="
+                    background-color: #fde4ee;
+                    color: #df3a82;
+                    font-size: 12px;
+                    font-weight: 800;
+                    letter-spacing: 0.4px;
+                    padding: 8px 14px;
+                    border-radius: 999px;
+                    white-space: nowrap;
+                  "
+                >
+                  7 NOVEMBER 2026
+                </div>
+              </div>
+
+              <!-- Deskripsi -->
+              <div
+                style="
+                  margin-top: 14px;
+                  font-size: 15px;
+                  font-weight: 500;
+                  line-height: 1.45;
+                  color: #c87b9c;
+                  text-transform: uppercase;
+                  letter-spacing: 0.2px;
+                "
+              >
+                Day one naik kereta api sama kamu.. wkwkwk hampir ketinggalan
+                kereta api
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div
+              style="
+                width: 100%;
+                max-width: 380px;
+                background-color: #ffffff;
+                border-radius: 24px;
+                padding: 18px 18px 26px 18px;
+                box-sizing: border-box;
+                box-shadow: 0 18px 40px rgba(190, 48, 108, 0.14);
+                transform: rotate(-3.5deg);
+              "
+            >
+              <!-- Area Foto -->
+              <div
+                style="
+                  width: 100%;
+                  aspect-ratio: 1 / 1.02;
+                  border-radius: 16px;
+                  overflow: hidden;
+                  background-color: #7c7be6;
+                "
+              >
+                <img
+                  src="images/WhatsApp Image 2026-12-19 at 17.39.03 (2).jpeg"
+                  alt="First Date"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center top;
+                    display: block;
+                  "
+                />
+              </div>
+
+              <!-- Baris Judul + Badge Tanggal -->
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 10px;
+                  margin-top: 18px;
+                "
+              >
+                <div
+                  style="
+                    font-family: &quot;Caveat&quot;, cursive;
+                    font-size: 36px;
+                    font-weight: 700;
+                    line-height: 1;
+                    letter-spacing: 0.5px;
+                    color: #d62872;
+                    text-transform: uppercase;
+                  "
+                >
+                  ULTAH TEMAN
+                </div>
+
+                <div
+                  style="
+                    background-color: #fde4ee;
+                    color: #df3a82;
+                    font-size: 12px;
+                    font-weight: 800;
+                    letter-spacing: 0.4px;
+                    padding: 8px 14px;
+                    border-radius: 999px;
+                    white-space: nowrap;
+                  "
+                >
+                  11 NOVEMBER 2026
+                </div>
+              </div>
+
+              <!-- Deskripsi -->
+              <div
+                style="
+                  margin-top: 14px;
+                  font-size: 15px;
+                  font-weight: 500;
+                  line-height: 1.45;
+                  color: #c87b9c;
+                  text-transform: uppercase;
+                  letter-spacing: 0.2px;
+                "
+              >
+                pertama kali ke ultah teman bersama kamu, dan pulang nya jalan2
+                bersama kamu.. seru banget wkwkkwk
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Add Moment (Collapsible) -->
+        <div
+          id="moment-form-card"
+          class="hidden glass-card rounded-3xl p-6 mb-8 border-2 border-pink-300"
+        >
+          <h3 class="font-dancing text-3xl text-pink-700 mb-4">
+            Tambah Foto Kenangan Berdua
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-pink-700 mb-1"
+                >Judul Momen</label
+              >
+              <input
+                type="text"
+                id="moment-title"
+                placeholder="Contoh: Jalan Sore Pertama"
+                class="w-full rounded-xl border border-pink-300 bg-white/80 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pink-700 mb-1"
+                >Tanggal / Keterangan Waktu</label
+              >
+              <input
+                type="text"
+                id="moment-date"
+                placeholder="Contoh: 14 Februari"
+                class="w-full rounded-xl border border-pink-300 bg-white/80 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-pink-700 mb-1"
+                >Cerita Singkat</label
+              >
+              <textarea
+                id="moment-caption"
+                rows="2"
+                placeholder="Ceritakan sedikit momen manis ini..."
+                class="w-full rounded-xl border border-pink-300 bg-white/80 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+              ></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-pink-700 mb-1"
+                >Pilih Foto Berdua</label
+              >
+              <input
+                type="file"
+                id="moment-file"
+                accept="image/*"
+                class="w-full text-sm text-pink-700 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-pink-200 file:text-pink-700 hover:file:bg-pink-300"
+              />
+            </div>
+          </div>
+          <div class="mt-4 flex justify-end gap-2">
+            <button
+              onclick="toggleMomentForm()"
+              class="px-4 py-2 rounded-full bg-white text-pink-600 text-sm font-bold border border-pink-200 cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              onclick="addNewMoment()"
+              class="px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-sm font-bold shadow cursor-pointer"
+            >
+              Simpan Momen
+            </button>
+          </div>
+        </div>
+
+        <!-- Moments Polaroid Grid -->
+        <div
+          id="moments-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"
+        >
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Footer -->
+    </main>
+
+    <!-- Lightbox Modal for Photos -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-50 hidden bg-pink-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+      onclick="closeLightbox()"
+    >
+      <div
+        class="relative max-w-2xl w-full glass-card rounded-3xl p-4 sm:p-5"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          onclick="closeLightbox()"
+          class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-pink-500 hover:bg-pink-600 text-white font-bold shadow-lg flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img
+          id="lightbox-img"
+          src=""
+          alt="Preview"
+          class="w-full max-h-[70vh] object-contain rounded-2xl bg-pink-50"
+        />
+        <p
+          id="lightbox-caption"
+          class="font-dancing text-2xl text-pink-700 text-center mt-3"
+        ></p>
+      </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+      // ---------- Data Awal ----------
+      const galleryPhotos = [
+        {
+          src: "https://placehold.co/500x600/fbcfe8/db2777?text=Foto+Kamu+1",
+          caption: "Senyum terindah yang selalu aku tunggu ✨",
+        },
+        {
+          src: "https://placehold.co/500x600/fce7f3/be185d?text=Foto+Kamu+2",
+          caption: "Cantiknya kebangetan setiap hari 💖",
+        },
+        {
+          src: "https://placehold.co/500x600/ffe4e6/db2777?text=Foto+Kamu+3",
+          caption: "Princess kesayanganku di usia 17 tahun 👑",
+        },
+        {
+          src: "https://placehold.co/500x600/f5d0fe/a21caf?text=Foto+Kamu+4",
+          caption: "Bintang paling bersinar di hidupku 🌟",
+        },
+        {
+          src: "https://placehold.co/500x600/fecdd3/be123c?text=Foto+Kamu+5",
+          caption: "Lucu banget sih pacar aku ini 🥰",
+        },
+        {
+          src: "https://placehold.co/500x600/fdf2f8/db2777?text=Foto+Kamu+6",
+          caption: "Sweet Seventeen Girl 💕",
+        },
+      ];
+
+      const cinderellaSlides = [
+        {
+          src: "https://placehold.co/500x600/fbcfe8/db2777?text=Foto+Cinderella+1",
+          caption: "My Cinderella ✨",
+        },
+        {
+          src: "https://placehold.co/500x600/fce7f3/be185d?text=Foto+Cinderella+2",
+          caption: "You shine so bright 🌟",
+        },
+        {
+          src: "https://placehold.co/500x600/ffe4e6/db2777?text=Foto+Cinderella+3",
+          caption: "Forever my favorite 💖",
+        },
+      ];
+      let currentSlideIndex = 0;
+
+      const momentsData = [
+        {
+          title: "First Date",
+          date: "Kenangan Pertama",
+          caption:
+            "Hari pertama jalan bareng yang deg-degan tapi super menyenangkan dan nggak terlupakan!",
+          src: "https://placehold.co/500x450/fbcfe8/db2777?text=First+Date+💖",
+          rotate: "-rotate-2",
+        },
+        {
+          title: "Jalan Sore Bareng",
+          date: "Sore Manis",
+          caption:
+            "Cuma muter-muter sore sambil cerita banyak hal, tapi terasa paling bahagia kalau sama kamu.",
+          src: "https://placehold.co/500x450/fce7f3/be185d?text=Jalan+Sore+✨",
+          rotate: "rotate-2",
+        },
+        {
+          title: "Foto Favorit Berdua",
+          date: "Sweet Moment",
+          caption:
+            "Salah satu foto berdua yang paling aku suka. Semoga makin banyak kenangan indah ke depannya!",
+          src: "https://placehold.co/500x450/ffe4e6/db2777?text=Foto+Berdua+🥰",
+          rotate: "-rotate-1",
+        },
+      ];
+
+      // ---------- Floating Sparkles Background ----------
+      function createFloatingSparkles() {
+        const container = document.getElementById("sparkle-container");
+        const icons = ["✦", "✧", "⋆", "★", "✨", "♡"];
+        const total = 34;
+
+        for (let i = 0; i < total; i++) {
+          const star = document.createElement("span");
+          star.className = "sparkle-star";
+          star.textContent = icons[Math.floor(Math.random() * icons.length)];
+          star.style.left = Math.random() * 100 + "vw";
+          star.style.fontSize = 10 + Math.random() * 16 + "px";
+          star.style.animationDuration = 8 + Math.random() * 10 + "s";
+          star.style.animationDelay = -Math.random() * 15 + "s";
+          container.appendChild(star);
+        }
+      }
+
+      // ---------- Confetti Sparkle Burst ----------
+      function triggerSparkleConfetti(e) {
+        const originX = e ? e.clientX : window.innerWidth / 2;
+        const originY = e ? e.clientY : window.innerHeight / 3;
+        const symbols = ["✨", "💖", "⭐", "🌸", "✦", "💕"];
+
+        for (let i = 0; i < 24; i++) {
+          const p = document.createElement("span");
+          p.className = "confetti-particle";
+          p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          p.style.left = originX + "px";
+          p.style.top = originY + "px";
+
+          const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+          const dist = 70 + Math.random() * 140;
+          p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+          p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+          p.style.setProperty("--rot", Math.random() * 360 - 180 + "deg");
+
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 1200);
+        }
+      }
+
+      // ---------- Toast Message ----------
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-message").textContent = msg;
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2800);
+      }
+
+      // ---------- SPA Navigation ----------
+      function navigateTo(pageId) {
+        document
+          .querySelectorAll(".page-section")
+          .forEach((sec) => sec.classList.remove("active"));
+        const target = document.getElementById("page-" + pageId);
+        if (target) {
+          target.classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // ---------- Halaman Pembuka: Surat Interaktif ----------
+      const INTRO_STORAGE_KEY = "sweet17_intro_data_v1";
+
+      function loadIntroData() {
+        try {
+          const saved = localStorage.getItem(INTRO_STORAGE_KEY);
+          if (!saved) return;
+          const data = JSON.parse(saved);
+          if (data.name)
+            document.getElementById("intro-name-display").textContent =
+              data.name;
+          if (data.date)
+            document.getElementById("intro-date-display").textContent =
+              data.date;
+          if (data.greeting)
+            document.getElementById("intro-greeting-display").textContent =
+              data.greeting;
+          if (data.photo)
+            document.getElementById("intro-photo").src = data.photo;
+        } catch (err) {
+          console.error("Gagal memuat data surat pembuka:", err);
+        }
+      }
+
+      function saveIntroStorage(partial) {
+        try {
+          const current = JSON.parse(
+            localStorage.getItem(INTRO_STORAGE_KEY) || "{}",
+          );
+          localStorage.setItem(
+            INTRO_STORAGE_KEY,
+            JSON.stringify({ ...current, ...partial }),
+          );
+        } catch (err) {
+          console.error("Gagal menyimpan data surat pembuka:", err);
+        }
+      }
+
+      function openBirthdayEnvelope(e) {
+        const env = document.getElementById("interactive-envelope");
+        if (env.classList.contains("opened")) return;
+        env.classList.add("opened");
+        triggerSparkleConfetti(e);
+
+        setTimeout(() => {
+          document
+            .getElementById("envelope-stage-container")
+            .classList.add("hidden");
+          const letterContainer = document.getElementById(
+            "opened-letter-container",
+          );
+          letterContainer.classList.remove("hidden");
+          letterContainer.classList.add("flex");
+          const card = letterContainer.querySelector(".intro-letter-card");
+          requestAnimationFrame(() => card.classList.add("revealed"));
+          triggerSparkleConfetti();
+        }, 650);
+      }
+
+      function goToMainDashboard(e) {
+        triggerSparkleConfetti(e);
+        setTimeout(() => navigateTo("home"), 220);
+      }
+
+      function replayIntroLetter() {
+        const env = document.getElementById("interactive-envelope");
+        env.classList.remove("opened");
+        const letterContainer = document.getElementById(
+          "opened-letter-container",
+        );
+        const card = letterContainer.querySelector(".intro-letter-card");
+        card.classList.remove("revealed");
+        letterContainer.classList.add("hidden");
+        letterContainer.classList.remove("flex");
+        document
+          .getElementById("envelope-stage-container")
+          .classList.remove("hidden");
+        navigateTo("intro");
+      }
+
+      function handleIntroPhotoUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById("intro-photo").src = e.target.result;
+          saveIntroStorage({ photo: e.target.result });
+          showToast("Foto surat pembuka berhasil diperbarui!");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function toggleIntroEdit() {
+        const view = document.getElementById("intro-view-mode");
+        const edit = document.getElementById("intro-edit-mode");
+        if (edit.classList.contains("hidden")) {
+          document.getElementById("intro-name-input").value = document
+            .getElementById("intro-name-display")
+            .textContent.trim();
+          document.getElementById("intro-date-input").value = document
+            .getElementById("intro-date-display")
+            .textContent.trim();
+          document.getElementById("intro-greeting-input").value = document
+            .getElementById("intro-greeting-display")
+            .textContent.trim();
+          view.classList.add("hidden");
+          edit.classList.remove("hidden");
+        } else {
+          view.classList.remove("hidden");
+          edit.classList.add("hidden");
+        }
+      }
+
+      function saveIntroEdit() {
+        const name = document.getElementById("intro-name-input").value.trim();
+        const date = document.getElementById("intro-date-input").value.trim();
+        const greeting = document
+          .getElementById("intro-greeting-input")
+          .value.trim();
+        if (name)
+          document.getElementById("intro-name-display").textContent = name;
+        if (date)
+          document.getElementById("intro-date-display").textContent = date;
+        if (greeting)
+          document.getElementById("intro-greeting-display").textContent =
+            greeting;
+        saveIntroStorage({ name, date, greeting });
+        toggleIntroEdit();
+        showToast("Data surat pembuka disimpan! ✨");
+      }
+
+      // ---------- Halaman 1: Galeri Foto Dia ----------
+      function renderGallery() {
+        const grid = document.getElementById("gallery-grid");
+        grid.innerHTML = "";
+        galleryPhotos.forEach((photo, idx) => {
+          const card = document.createElement("div");
+          card.className = "polaroid cursor-pointer group";
+          card.onclick = () => openLightbox(photo.src, photo.caption);
+          card.innerHTML = `
+          <div class="overflow-hidden rounded-lg bg-pink-100">
+            <img src="${photo.src}" alt="Foto ${idx + 1}" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <p class="font-dancing text-xl text-pink-700 text-center mt-3">${photo.caption}</p>
+        `;
+          grid.appendChild(card);
+        });
+      }
+
+      function handleGalleryUpload(event) {
+        const files = Array.from(event.target.files);
+        if (!files.length) return;
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            galleryPhotos.unshift({
+              src: e.target.result,
+              caption: file.name.replace(/\.[^/.]+$/, "") || "Foto Cantikmu ✨",
+            });
+            renderGallery();
+          };
+          reader.readAsDataURL(file);
+        });
+        showToast("Foto berhasil ditambahkan ke galeri!");
+        event.target.value = "";
+      }
+
+      // ---------- Halaman 2: Kata-Kata Untukmu ----------
+      function replaceImage(event, imgId) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById(imgId).src = e.target.result;
+          showToast("Foto polaroid berhasil diganti!");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function toggleEditLetter() {
+        const view = document.getElementById("letter-content-view");
+        const edit = document.getElementById("letter-content-edit");
+        const textarea = document.getElementById("letter-textarea");
+
+        if (edit.classList.contains("hidden")) {
+          textarea.value = view.innerText.trim();
+          view.classList.add("hidden");
+          edit.classList.remove("hidden");
+        } else {
+          view.classList.remove("hidden");
+          edit.classList.add("hidden");
+        }
+      }
+
+      function saveLetterEdit() {
+        const text = document.getElementById("letter-textarea").value.trim();
+        if (!text) return;
+        const paragraphs = text
+          .split(/\n\s*\n/)
+          .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+          .join("");
+        document.getElementById("letter-content-view").innerHTML = paragraphs;
+        toggleEditLetter();
+        showToast("Ucapan cinta berhasil diperbarui!");
+      }
+
+      // ---------- Halaman 3: Lagu Cinderella ----------
+      function renderSlide() {
+        const img = document.getElementById("cinderella-slide-img");
+        const cap = document.getElementById("cinderella-slide-caption");
+        const slide = cinderellaSlides[currentSlideIndex];
+        img.style.opacity = "0";
+        setTimeout(() => {
+          img.src = slide.src;
+          cap.textContent = slide.caption;
+          img.style.opacity = "1";
+        }, 200);
+      }
+
+      function nextSlide() {
+        currentSlideIndex = (currentSlideIndex + 1) % cinderellaSlides.length;
+        renderSlide();
+      }
+
+      function prevSlide() {
+        currentSlideIndex =
+          (currentSlideIndex - 1 + cinderellaSlides.length) %
+          cinderellaSlides.length;
+        renderSlide();
+      }
+
+      function addCinderellaPhotos(event) {
+        const files = Array.from(event.target.files);
+        if (!files.length) return;
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            cinderellaSlides.push({
+              src: e.target.result,
+              caption: "My Cinderella ✨",
+            });
+            currentSlideIndex = cinderellaSlides.length - 1;
+            renderSlide();
+          };
+          reader.readAsDataURL(file);
+        });
+        showToast("Foto slideshow Cinderella ditambahkan!");
+        event.target.value = "";
+      }
+
+      function extractYouTubeId(url) {
+        const regExp =
+          /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        const match = url.match(regExp);
+        return match ? match[1] : null;
+      }
+
+      function loadYouTubeSong() {
+        const url = document.getElementById("youtube-url-input").value.trim();
+        const videoId = extractYouTubeId(url);
+        if (!videoId) {
+          showToast("Link YouTube tidak valid. Coba salin ulang ya!");
+          return;
+        }
+        const box = document.getElementById("youtube-player-box");
+        box.innerHTML = `
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+          title="YouTube Cinderella Player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      `;
+        showToast("Lagu Cinderella siap diputar! 🎵");
+      }
+
+      // ---------- Halaman 4: Momen Kita Berdua ----------
+      function renderMoments() {
+        const grid = document.getElementById("moments-grid");
+        grid.innerHTML = "";
+        momentsData.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = `polaroid ${item.rotate} cursor-pointer`;
+          card.onclick = () =>
+            openLightbox(item.src, `${item.title} — ${item.caption}`);
+          card.innerHTML = `
+          <div class="overflow-hidden rounded-lg bg-pink-100">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-60 object-cover">
+          </div>
+          <div class="mt-3 px-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-dancing text-2xl font-bold text-pink-700">${item.title}</h3>
+              <span class="text-[11px] font-bold bg-pink-100 text-pink-600 px-2.5 py-0.5 rounded-full whitespace-nowrap">${item.date}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-pink-900/75 mt-1.5 leading-relaxed">${item.caption}</p>
+          </div>
+        `;
+          grid.appendChild(card);
+        });
+      }
+
+      function toggleMomentForm() {
+        document.getElementById("moment-form-card").classList.toggle("hidden");
+      }
+
+      function addNewMoment() {
+        const title =
+          document.getElementById("moment-title").value.trim() ||
+          "Momen Spesial";
+        const date =
+          document.getElementById("moment-date").value.trim() ||
+          "Kenangan Kita";
+        const caption =
+          document.getElementById("moment-caption").value.trim() ||
+          "Momen manis bersamamu 💖";
+        const fileInput = document.getElementById("moment-file");
+        const file = fileInput.files[0];
+
+        const pushItem = (src) => {
+          const rotations = ["-rotate-2", "rotate-2", "-rotate-1", "rotate-1"];
+          momentsData.unshift({
+            title,
+            date,
+            caption,
+            src,
+            rotate: rotations[Math.floor(Math.random() * rotations.length)],
+          });
+          renderMoments();
+          toggleMomentForm();
+          document.getElementById("moment-title").value = "";
+          document.getElementById("moment-date").value = "";
+          document.getElementById("moment-caption").value = "";
+          fileInput.value = "";
+          showToast("Momen baru berhasil disimpan! 💖");
+        };
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => pushItem(e.target.result);
+          reader.readAsDataURL(file);
+        } else {
+          pushItem(
+            "https://placehold.co/500x450/fbcfe8/db2777?text=Momen+Baru+💖",
+          );
+        }
+      }
+
+      // ---------- Lightbox ----------
+      function openLightbox(src, caption) {
+        document.getElementById("lightbox-img").src = src;
+        document.getElementById("lightbox-caption").textContent = caption;
+        document.getElementById("lightbox").classList.remove("hidden");
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.add("hidden");
+      }
+
+      // ---------- Init ----------
+      window.addEventListener("DOMContentLoaded", () => {
+        createFloatingSparkles();
+        loadIntroData();
+        renderGallery();
+        renderMoments();
+        setInterval(nextSlide, 5000);
+      });
+    </script>
+  </body>
+</html>
